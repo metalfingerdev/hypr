@@ -158,6 +158,10 @@ end
 hl.bind(mainMod .. " + Escape",         hl.dsp.workspace.toggle_special("magic"))
 -- follow = false: the window goes to the scratchpad, you stay where you are (the scratchpad stays shut)
 hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.window.move({ workspace = "special:magic", follow = false }))
+-- The island: everything it has open closes and it goes back to rest (a toast's popups too), and the
+-- toast's own action goes to the app that sent it.
+hl.bind(mainMod .. " + CTRL + Escape",  hl.dsp.exec_cmd("quickshell ipc call island home"))
+hl.bind(mainMod .. " + CTRL + Return",  hl.dsp.exec_cmd("quickshell ipc call notifications action"))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
