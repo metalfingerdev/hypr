@@ -9,7 +9,7 @@
 --   ~/.config/island/hyprland.lua   the island's, last (below)
 local base = os.getenv("HOME") .. "/.config/hypr/"
 
--- The programs this config starts (flake.nix), linked here by whoever deploys it with Nix. Last on PATH,
+-- The programs this config starts (packages.txt), linked here by whoever deploys it with Nix. Last on PATH,
 -- so they only fill gaps, and before any module, so binds.lua's installed() sees them. Missing is fine.
 local runtime, path = os.getenv("HOME") .. "/.local/lib/hyprland/runtime/bin", os.getenv("PATH") or ""
 if not (":" .. path .. ":"):find(":" .. runtime .. ":", 1, true) then hl.env("PATH", path .. ":" .. runtime) end
