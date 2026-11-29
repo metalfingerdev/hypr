@@ -14,7 +14,6 @@ local function installed(cmd)
     end
     return false
 end
-local session     = dofile(os.getenv("HOME") .. "/.config/hypr/session.lua")   -- awww, quickshell
 
 
 
@@ -33,7 +32,7 @@ hl.bind(mainMod .. " + F",                hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + A",                hl.dsp.window.pin())
 -- Works while locked too: if the lock screen died, this brings a new one.
 hl.bind(mainMod .. " + Z",                hl.dsp.exec_cmd(lock), { locked = true })
-hl.bind(mainMod .. " + R",                session.restart)
+hl.bind(mainMod .. " + R",                hl.dsp.exec_cmd("hyprctl reload; systemctl --user restart awww quickshell"))
 
 -- Quickshell island
 hl.bind(mainMod .. " + A",                hl.dsp.exec_cmd("quickshell ipc call island togglePeek"))
@@ -155,7 +154,7 @@ for _, g in ipairs({ { "ALT", hl.dsp.window.resize }, { "CTRL", hl.dsp.window.mo
 end
 
 -- Special workspace (scratchpad)
--- Escape: the Caps Lock key on a machine whose hosts/<hostname>/input.lua swaps them (caps:swapescape)
+-- Escape: the Caps Lock key too (input.lua swaps them: caps:swapescape)
 hl.bind(mainMod .. " + Escape",         hl.dsp.workspace.toggle_special("magic"))
 -- follow = false: the window goes to the scratchpad, you stay where you are (the scratchpad stays shut)
 hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.window.move({ workspace = "special:magic", follow = false }))

@@ -1,6 +1,7 @@
 hl.config({
     input = {
         kb_layout  = "us",
+        kb_options = "caps:swapescape", -- Caps Lock as Escape
 
         follow_mouse = 1,
 
@@ -11,10 +12,6 @@ hl.config({
         },
     },
 })
-
--- This machine's keyboard (another layout, Caps as Escape...) from hosts/<hostname>/input.lua;
--- hl.config merges key by key, so it only needs what differs.
-dofile(os.getenv("HOME") .. "/.config/hypr/host.lua").load("input")
 
 hl.gesture({
     fingers = 3,
