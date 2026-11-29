@@ -11,9 +11,9 @@ Escape, software GL in a VM) adds files in `hosts/<hostname>/` (the name is `/et
 island (quickshell repo) writes `~/.config/island/hyprland.lua`, which loads last. You need a Hyprland
 with Lua config support, and the plugins from `modules/plugins.lua` if you keep them.
 
-`packages.txt` lists the programs the config starts (kitty, yazi, firefox, grimblast...). nixos-dotfiles
-installs them from it into `~/.local/lib/hyprland/runtime`, which `hyprland.lua` adds to the end of `PATH`,
-so the config never calls an app that isn't there. Without Nix, install the same list yourself.
+`flake.nix` lists the programs the config starts (kitty, yazi, firefox, grimblast...) as
+`lib.runtimePackages pkgs`. A Nix setup links them to `~/.local/lib/hyprland/runtime`, which `hyprland.lua`
+adds to the end of `PATH`, so the config never calls an app that isn't there. Without Nix, install them yourself.
 
 ## Without NixOS
 
