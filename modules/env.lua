@@ -5,3 +5,5 @@ hl.env("XCURSOR_THEME", "macOS")
 hl.env("HYPRCURSOR_THEME", "macOS")
 -- Qt apps started from Hyprland read qt6ct (home-manager's qt.nix writes its config: Kvantum, the teal palette)
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+-- This machine's own variables, from hosts/<hostname>/env.lua
+dofile(os.getenv("HOME") .. "/.config/hypr/host.lua").load("env")

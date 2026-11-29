@@ -155,7 +155,7 @@ for _, g in ipairs({ { "ALT", hl.dsp.window.resize }, { "CTRL", hl.dsp.window.mo
 end
 
 -- Special workspace (scratchpad)
--- Escape: the Caps Lock key on a machine whose ~/.config/hypr-host/input.lua swaps them (caps:swapescape)
+-- Escape: the Caps Lock key on a machine whose hosts/<hostname>/input.lua swaps them (caps:swapescape)
 hl.bind(mainMod .. " + Escape",         hl.dsp.workspace.toggle_special("magic"))
 -- follow = false: the window goes to the scratchpad, you stay where you are (the scratchpad stays shut)
 hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.window.move({ workspace = "special:magic", follow = false }))

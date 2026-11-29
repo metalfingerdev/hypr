@@ -12,11 +12,9 @@ hl.config({
     },
 })
 
--- This machine's keyboard (another layout, Caps as Escape...) from ~/.config/hypr-host/input.lua, written
--- by the host in nixos-dotfiles; hl.config merges key by key, so it only needs what differs.
-local host = os.getenv("HOME") .. "/.config/hypr-host/input.lua"
-local f = io.open(host)
-if f then f:close(); pcall(dofile, host) end
+-- This machine's keyboard (another layout, Caps as Escape...) from hosts/<hostname>/input.lua;
+-- hl.config merges key by key, so it only needs what differs.
+dofile(os.getenv("HOME") .. "/.config/hypr/host.lua").load("input")
 
 hl.gesture({
     fingers = 3,

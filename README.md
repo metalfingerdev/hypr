@@ -6,8 +6,8 @@ Normally deployed as a flake input (`flake = false`) by
 [nixos-dotfiles](https://github.com/metalfingerdev/nixos-dotfiles), which links it read-only to
 `~/.config/hypr` ([docs/dotfiles.md](https://github.com/metalfingerdev/nixos-dotfiles/blob/main/docs/dotfiles.md)).
 
-The config is the same on every machine. Per-machine monitors and keyboard go in the optional
-`~/.config/hypr-host/{monitors,input}.lua`; without them you get the preferred mode and a US layout. The
+Per-machine monitors, keyboard and environment go in the optional `hosts/<hostname>/{monitors,input,env}.lua`
+(the name is `/etc/hostname`); without them you get the preferred mode and a US layout. The
 island (quickshell repo) writes `~/.config/island/hyprland.lua`, which loads last. You need a Hyprland
 with Lua config support, and the plugins from `modules/plugins.lua` if you keep them.
 
