@@ -162,6 +162,11 @@ hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.window.move({ workspace = "specia
 -- toast's own action goes to the app that sent it.
 hl.bind(mainMod .. " + CTRL + Escape",  hl.dsp.exec_cmd("quickshell ipc call island home"))
 hl.bind(mainMod .. " + CTRL + Return",  hl.dsp.exec_cmd("quickshell ipc call notifications action"))
+-- Popups never take keyboard focus, so they are closed from here: the top one, all of them, or the last
+-- one closed brought back. Closed ones stay in the center (Super+N).
+hl.bind(mainMod .. " + CTRL + BackSpace",          hl.dsp.exec_cmd("quickshell ipc call notifications close"))
+hl.bind(mainMod .. " + CTRL + SHIFT + BackSpace",  hl.dsp.exec_cmd("quickshell ipc call notifications closeAll"))
+hl.bind(mainMod .. " + CTRL + SHIFT + N",          hl.dsp.exec_cmd("quickshell ipc call notifications pop"))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
