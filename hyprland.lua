@@ -26,6 +26,10 @@ end
 
 load_tree(base .. "modules")
 
+-- The theme's colours over look.lua's own (nixos-dotfiles' `theme` keeps this file, ~/.local/state/theme/
+-- hyprland.lua, and reloads Hyprland when it changes). Before the host's files and the island's, which win.
+pcall(dofile, (os.getenv("XDG_STATE_HOME") or (os.getenv("HOME") .. "/.local/state")) .. "/theme/hyprland.lua")
+
 local f = io.open("/etc/hostname")
 local hostname = f and f:read("l") or ""
 if f then f:close() end
