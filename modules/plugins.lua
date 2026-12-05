@@ -1,6 +1,7 @@
--- Built and linked here by nixos-dotfiles' modules/features/hyprland/default.nix, which leaves a plugin
--- out while it doesn't match Hyprland's version: then there's nothing to load, and nothing of it below.
-local dir = os.getenv("HOME") .. "/.local/lib/hyprland/plugins/"
+-- Built by nixos-dotfiles' modules/features/hyprland/default.nix into the folder HYPR_PLUGIN_DIR names, which
+-- leaves a plugin out while it doesn't match Hyprland's version: then there's nothing to load, and nothing
+-- of it below. Without the variable, ~/.local/lib/hyprland/plugins.
+local dir = (os.getenv("HYPR_PLUGIN_DIR") or (os.getenv("HOME") .. "/.local/lib/hyprland/plugins")) .. "/"
 local function load(name)
     local file = io.open(dir .. name .. ".so")
     if not file then return false end

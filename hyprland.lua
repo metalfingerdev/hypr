@@ -7,12 +7,8 @@
 --   hosts/<hostname>/ this machine's own, after all of modules/, so it can override any setting
 --                     (hostname from /etc/hostname). No folder is fine
 --   ~/.config/island/hyprland.lua   the island's, last (below)
-local base = os.getenv("HOME") .. "/.config/hypr/"
-
--- The programs this config starts (flake.nix), linked here by whoever deploys it with Nix. Last on PATH,
--- so they only fill gaps, and before any module, so binds.lua's installed() sees them. Missing is fine.
-local runtime, path = os.getenv("HOME") .. "/.local/lib/hyprland/runtime/bin", os.getenv("PATH") or ""
-if not (":" .. path .. ":"):find(":" .. runtime .. ":", 1, true) then hl.env("PATH", path .. ":" .. runtime) end
+-- wherever Hyprland found this file: ~/.config/hypr, or /etc/xdg/hypr as nixos-dotfiles deploys it
+local base = debug.getinfo(1, "S").source:match("^@(.*/)") or (os.getenv("HOME") .. "/.config/hypr/")
 
 local function warn(text)
     hl.notification.create({ text = text, timeout = 8000, icon = "warning" })
