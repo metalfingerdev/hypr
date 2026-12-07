@@ -1,8 +1,8 @@
--- The marin colours, for the borders below
-local beige  = "rgb(D8CAB8)"
-local lime   = "rgb(C4E881)"
-local purple = "rgb(AC82E9)"
-local violet = "rgb(8F56E1)"
+-- The look, as nixos-dotfiles' theming contract has it (docs/theming-contract.md there). What the theme owns
+-- (border colours, gaps, border width, corners, opacity, blur amount, shadow, motion, the cursor) has its
+-- neutral stock values here, used only without the theme: nixos-dotfiles' hyprland.lua, loaded after this
+-- folder, sets every one of them. The rest (layout, blur fine-tuning, misc, the glass layer rule) is this
+-- repo's own.
 
 -- Options: wiki.hypr.land/Configuring/Basics/Variables, wiki.hypr.land/Configuring/Layouts/Dwindle-Layout
 hl.config({
@@ -13,8 +13,8 @@ hl.config({
         border_size = 1,
 
         col = {
-          active_border   = { colors = { beige }, angle = 90 },
-          inactive_border = { colors = { violet }, angle = 90 },
+          active_border   = { colors = { "rgb(4a90e2)" }, angle = 90 },
+          inactive_border = { colors = { "rgb(5a5a60)" }, angle = 90 },
         },
 
         resize_on_border = true,   -- drag a border or gap to resize
@@ -24,36 +24,35 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 16,
+        rounding       = 10,
         rounding_power = 2,
 
-        -- Glass: every window at 80 %, over the blur below, so what's behind shows through frosted
-        -- while the window itself stays readable. Fullscreen stays opaque (video, games).
-        -- Quickshell's island reads active_opacity and draws itself at the same opacity.
-        active_opacity     = 0.8,
-        inactive_opacity   = 0.8,
+        -- The windows' material (the theme's): stock is a light frost. Fullscreen stays opaque (video,
+        -- games): that one is ours. Quickshell's island reads active_opacity for its own.
+        active_opacity     = 0.95,
+        inactive_opacity   = 0.95,
         fullscreen_opacity = 1.0,
 
-        -- macOS: a wide soft shadow, lying below the window as if lit from above, deep on the window
-        -- in focus and fading to about half on the others. rules.lua keeps it to floating windows.
-        -- All but the colours are global in Hyprland: no window can have a smaller one of its own.
-        -- The island is a layer, and Hyprland has no shadows for layers: Quickshell draws its own (Bar).
+        -- The shadow (the theme's size, softness, darkness and offset; stock: small and soft), lying below
+        -- the window, half as dark on the others. rules.lua keeps it to floating windows. All but the
+        -- colours are global in Hyprland. The island is a layer, and Hyprland has no shadows for layers:
+        -- Quickshell draws its own (Bar).
         shadow = {
             enabled        = true,
-            range          = 70,
+            range          = 12,
             render_power   = 2,
-            offset         = { 0, 12 },
+            offset         = { 0, 4 },
             scale          = 0.985, -- pulls the shadow's solid core under the window, or it shows as a dark band below it
-            color          = 0x66000000,
-            color_inactive = 0x33000000,
+            color          = 0x4d000000,
+            color_inactive = 0x26000000,
         },
 
-        -- Frosted, not just soft: a wide smooth blur (size x passes), a little grain, and a touch
-        -- darker so text on the glass keeps its contrast
+        -- The blur's amount (size x passes) is the theme's (its windows' material); how it looks is ours: a
+        -- little grain, and a touch darker so text on it keeps its contrast
         blur = {
             enabled           = true,
-            size              = 8,
-            passes            = 3,
+            size              = 5,
+            passes            = 2,
             noise             = 0.02,
             contrast          = 0.9,
             brightness        = 0.8,
@@ -95,41 +94,24 @@ hl.layer_rule({
     ignore_alpha = 0.01,
 })
 
--- Curves: plain beziers, none of them overshoots (no springs).
--- Quickshell's island reads the windows animation from here (its curve and speed, Desktops.windowCurve),
--- so windows and the island move alike: change it here and both follow on the next reload.
-hl.curve("Glide",   { type = "bezier", points = { {0.22, 1},    {0.36, 1}    } })  -- ease-out for movement
-hl.curve("Snap",    { type = "bezier", points = { {0.25, 0.1},  {0.25, 1}    } })  -- general smooth ease
-hl.curve("Close",   { type = "bezier", points = { {0.4,  0},    {0.6,  1}    } })  -- clean ease-in for close
-hl.curve("Slide",   { type = "bezier", points = { {0.25, 0.46}, {0.45, 0.94} } })  -- workspace slide
-hl.curve("Fade",    { type = "bezier", points = { {0.4,  0},    {1,    1}    } })  -- quick fade out
+-- Motion (the theme's): one curve, durations from its speed; stock is a plain ease at 250 ms. The theme sets
+-- these same entries, and the island reads the windows' curve and speed from Hyprland, so windows and the
+-- island move alike. Styles not of the theme (layers fade, workspaces slide, the scratchpad below) are ours.
+hl.curve("Theme", { type = "bezier", points = { {0.25, 0.1}, {0.25, 1} } })
 
-hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default"   })
-
-hl.animation({ leaf = "windows",       enabled = true,  speed = 3.5,  bezier = "Glide"               })
-hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 3.5,  bezier = "Glide",  style = "popin 92%" })
-hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 2.0,  bezier = "Close",  style = "popin 92%" })
-
-hl.animation({ leaf = "border",        enabled = true,  speed = 4,    bezier = "Snap"   })
-
-hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 2.5,  bezier = "Snap"   })
-hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 2.0,  bezier = "Fade"   })
-hl.animation({ leaf = "fade",          enabled = true,  speed = 2.5,  bezier = "Snap"   })
-
-hl.animation({ leaf = "layers",        enabled = true,  speed = 3,    bezier = "Snap"              })
-hl.animation({ leaf = "layersIn",      enabled = true,  speed = 2.8,  bezier = "Snap",  style = "fade" })
-hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.8,  bezier = "Fade",  style = "fade" })
-hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 2.2,  bezier = "Snap"   })
-hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.6,  bezier = "Fade"   })
-
-hl.animation({ leaf = "workspaces",    enabled = true,  speed = 3.5,  bezier = "Slide", style = "slide"  })
-hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 3.5,  bezier = "Slide", style = "slide"  })
-hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 3.5,  bezier = "Slide", style = "slide"  })
+hl.animation({ leaf = "global",     enabled = true, speed = 10,    bezier = "default" })
+hl.animation({ leaf = "windows",    enabled = true, speed = 2.5,   bezier = "Theme" })
+hl.animation({ leaf = "windowsIn",  enabled = true, speed = 2.5,   bezier = "Theme", style = "slide" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.5,   bezier = "Theme", style = "slide" })
+hl.animation({ leaf = "border",     enabled = true, speed = 2.875, bezier = "Theme" })
+hl.animation({ leaf = "fade",       enabled = true, speed = 1.75,  bezier = "Theme" })
+hl.animation({ leaf = "layers",     enabled = true, speed = 2.125, bezier = "Theme", style = "fade" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 2.5,   bezier = "Theme", style = "slide" })
 
 -- The scratchpad (Super+Escape) pops up from the bottom and drops back down, instead of sliding in
 -- sideways like the numbered workspaces; Hyprland also fades it. The words name where the motion
 -- starts: `bottom` moves it up, `top` moves it down.
-hl.animation({ leaf = "specialWorkspaceIn",  enabled = true, speed = 3.5, bezier = "Glide", style = "slidevert bottom" })
-hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 3.0, bezier = "Close", style = "slidevert top"    })
+hl.animation({ leaf = "specialWorkspaceIn",  enabled = true, speed = 3.5, bezier = "Theme", style = "slidevert bottom" })
+hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 3.0, bezier = "Theme", style = "slidevert top"    })
 
-hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 5,    bezier = "Snap"   })
+hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 5,    bezier = "Theme"  })

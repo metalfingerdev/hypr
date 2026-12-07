@@ -1,10 +1,9 @@
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
+-- The cursor is the theme's: nixos-dotfiles' hyprland.lua (loaded after this folder) sets it; stock without it.
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("XCURSOR_THEME", "macOS")
-hl.env("HYPRCURSOR_THEME", "macOS")
--- Qt apps started from Hyprland read qt6ct (home-manager's qt.nix writes its config: Kvantum, the teal palette)
-hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+hl.env("XCURSOR_THEME", "Adwaita")
+hl.env("HYPRCURSOR_THEME", "Adwaita")
 
 -- A virtual machine's GPU can't hand Hyprland the DMA-BUFs its clients draw into (vmwgfx fails to import
 -- them), so the apps Hyprland starts use software GL and give it plain shared-memory buffers instead.
